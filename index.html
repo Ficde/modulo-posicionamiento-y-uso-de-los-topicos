@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD POSICIONAMIENTO EN EL MASAJE. MANIOBRAS Y USO DE LOS TÓPICOS</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -336,7 +356,7 @@
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -363,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Posicionamiento y uso de los Tópicos</div>
+            <div class="module-tag">Módulo: POSICIONAMIENTO EN EL MASAJE. MANIOBRAS Y USO DE LOS TÓPICOS</div>
         </header>
 
         <div id="selectionScreen">
@@ -379,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">conceptos básicos de posicionamiento, maniobras y uso de tópicos para una práctica de masaje eficaz y segura.</div>
+                    <div class="block-desc">decúbitos y sedestación del paciente, mecánica corporal del masoterapeuta, funciones de la piel, formas farmacéuticas y excipientes, maniobras básicas y nomenclatura, gabinete e higiene.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Relación entre posicionamiento, postura del masajista, selección de maniobras y uso de tópicos en la calidad y seguridad del masaje.</div>
+                    <div class="block-desc">lesiones ergonómicas del masoterapeuta, riesgos de polvos y geles fríos, peligros de acónito y AINE, confusión entre frotación y fricción, contraindicaciones en acné, luxación y heridas.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Conceptos de posicionamiento, maniobras y tópicos a situaciones reales de sesión, ajustando la técnica según el contexto y la respuesta corporal.</div>
+                    <div class="block-desc">paciente con cardiopatía en sedestación, hiperlordosis lumbar en prono, uso de AINE tópicos en reumatismo, puntos gatillo miofasciales, acné activo, sospecha de luxación y gabinete sensorial.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Correcto posicionamiento, adaptación de maniobras y uso adecuado de tópicos en ejercicios prácticos de una sesión completa de masaje.</div>
+                    <div class="block-desc">lavado de manos y antiséptico, postura de ataque de esgrima y flexión de codo, secuencia de roce y vaciaje, fricción continua y alternada, variantes de amasamiento, vibración y cierre.</div>
                 </div>
             </div>
         </div>
@@ -448,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -494,611 +514,549 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
-const modules = {
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Posturas del usuario",
+                    title: "Variantes de decúbito y sedestación en camilla",
+                    instruction: "Define las posiciones básicas de decúbito supino, prono, lateral y sedestación junto con sus apoyos.",
+                    tutor: "Considera la alineación lumbar, el hueco facial en prono y la tolerancia en pacientes con cardiopatías.",
+                    explanation: "Elegir entre decúbito y sedestación con almohada adecuada garantiza comodidad y acceso terapéutico.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["decubi", "sedest", "almoha", "elegir", "adecua", "garant", "comodi", "acceso", "terape", "define"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Mecánica del terapeuta",
+                    title: "Principios posturales y uso del peso corporal",
+                    instruction: "Clasifica los elementos de la postura equilibrada del masoterapeuta para aprovechar la gravedad.",
+                    tutor: "Analiza cómo los pies actúan de base y las piernas trasladan cargas sin forzar la espalda.",
+                    explanation: "Mantener la columna alineada y usar la transferencia de peso aprovecha la gravedad sin fatiga.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["column", "transf", "graved", "manten", "alinea", "usar", "peso", "aprove", "fatiga", "clasif"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Fisiología cutánea",
+                    title: "Funciones principales de la piel frente a tópicos",
+                    instruction: "Selecciona las tres funciones fisiológicas propias de la piel.",
+                    items: [
+                        { text: "Función barrera que evita pérdida de agua y entrada de microorganismos", correct: true },
+                        { text: "Regulación de temperatura corporal mediante vasoconstricción y vasodilatación", correct: true },
+                        { text: "Capacidad semipermeable de absorción y síntesis de vitamina D", correct: true },
+                        { text: "Producción directa de tejido óseo cortical en la capa córnea superficial", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la barrera protectora, el control térmico vascular y la absorción semipermeable.",
+                    explanation: "La función barrera, la termorregulación y la absorción cutánea condicionan el uso de tópicos."
+                },
+                {
+                    type: 'text',
+                    badge: "Vehículos y preparados",
+                    title: "Diferencias entre polvos, geles, cremas y pomadas",
+                    instruction: "Detalla la composición y consistencia de las principales formas farmacéuticas de aplicación tópica.",
+                    tutor: "Observa la proporción de fase acuosa y oleosa, los emulgentes y el porcentaje de grasa sólida.",
+                    explanation: "Las cremas emulsionan agua y aceite mientras las pomadas integran grasas y excipientes más espesos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["cremas", "pomada", "excipi", "emulsi", "agua", "aceite", "mientr", "integr", "grasas", "espeso"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Absorción transdérmica",
+                    title: "Factores que determinan la penetración de fármacos",
+                    instruction: "Completar la frase<br><br>La absorción cutánea depende de la ___________ del principio activo, del espesor de la capa ______ según la zona corporal y del grado de ___________ de la piel.",
+                    blanks: ["solubilidad", "córnea", "hidratación"],
+                    tutor: "Recuerda la afinidad por agua o lípidos, el grosor epidérmico zonal y el nivel hídrico cutáneo.",
+                    explanation: "La solubilidad, el espesor de la capa córnea y la hidratación regulan el paso de activos."
+                },
+                {
+                    type: 'text',
+                    badge: "Farmacología en masaje",
+                    title: "Antiinflamatorios esteroideos y no esteroideos",
+                    instruction: "Caracteriza los dos grandes grupos de fármacos antiinflamatorios empleados en procesos dolorosos.",
+                    tutor: "Evalúa la diferencia entre corticoides sintéticos y AINE inhibidores de prostaglandinas.",
+                    explanation: "Los esteroideos y los AINE inhibidores de ciclooxigenasa reducen la inflamación por vía oral o tópica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["estero", "cicloo", "topica", "aine", "inhibi", "reduce", "inflam", "oral", "caract", "grande"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Maniobras fundamentales",
+                    title: "Clasificación y efectos de las técnicas básicas",
+                    instruction: "Identifica las tres correspondencias correctas entre maniobra básica y su definición técnica.",
+                    items: [
+                        { text: "Roce como deslizamiento superficial sobre la piel con ángulo menor a 15 grados", correct: true },
+                        { text: "Fricción como desplazamiento plano de la piel sobre estructuras subyacentes más profundas", correct: true },
+                        { text: "Amasamiento como aislamiento de masa tisular con presión, estiramiento y ligera torsión", correct: true },
+                        { text: "Percusión como inmovilización estática continua sin contacto ni alternancia manual", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el deslizamiento del roce, el plano profundo de la fricción y la torsión del amasamiento.",
+                    explanation: "Combinar roce, fricción profunda y amasamiento modula el efecto relajante o tonificante."
+                },
+                {
+                    type: 'text',
+                    badge: "Codificación técnica",
+                    title: "Nomenclatura internacional de maniobras manuales",
+                    instruction: "Expone la equivalencia en inglés y francés de las seis maniobras básicas de masoterapia.",
+                    tutor: "Compara términos como stroking, rubbing, kneading, pressure, vibration y skin-rolling.",
+                    explanation: "La codificación internacional unifica términos como effleurage para roce y pétrissage para amasamiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["effleu", "petris", "codifi", "intern", "unific", "termin", "roce", "amasam", "expone", "equiva"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Ambientación del gabinete",
+                    title: "Condiciones físicas, cromoterapia y recursos",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La temperatura recomendada del gabinete oscila entre 21 y 24 grados con ventilación adecuada", color: "green" },
+                        { text: "Las luces blancas y cenitales directas sobre el rostro son ideales para relajar al paciente", color: "red" },
+                        { text: "Los aromas de velas o incienso solo deben usarse si el cliente los acepta sin rechazo", color: "green" },
+                        { text: "En el masaje a domicilio se debe prescindir siempre de camilla portátil y música de fondo", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los parámetros térmicos, la iluminación cálida indirecta y la aceptación de aromas.",
+                    explanation: "Cuidar la temperatura, usar luz cálida y respetar la preferencia de aromas optimiza el gabinete."
+                },
+                {
+                    type: 'text',
+                    badge: "Control de infecciones",
+                    title: "Requisitos de seguridad e higiene en masoterapia",
+                    instruction: "Sintetiza las medidas higiénicas del terapeuta respecto al lavado de manos, uñas y accesorios.",
+                    tutor: "Aborda la eliminación de flora bacteriana antes y después del contacto aunque se usen guantes.",
+                    explanation: "El lavado frecuente elimina flora transitoria y exige uñas cortas sin anillos ni pulseras.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["lavado", "transi", "anillo", "frecue", "elimin", "flora", "exige", "unas", "cortas", "pulser"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Patologías laborales",
+                    title: "Consecuencias de mala mecánica corporal en camilla",
+                    instruction: "Examina qué lesiones inflamatorias y degenerativas sufre el masoterapeuta por posturas forzadas.",
+                    tutor: "Reflexiona sobre la sobrecarga en columna, muñecas, hombros y manos al no usar el peso del cuerpo.",
+                    explanation: "Descuidar la postura favorece raquialgias, tendinitis y síndrome del túnel carpiano crónico.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["raquia", "carpia", "tendin", "descui", "postur", "favore", "sindro", "tunel", "cronic", "examin"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Selección de lubricantes",
+                    title: "Limitaciones de polvos y geles en sesiones prolongadas",
+                    instruction: "Evalúa por qué los polvos cayeron en desuso y qué inconveniente presentan los geles frente al aceite.",
+                    tutor: "Analiza la obstrucción cutánea de los polvos y la tolerancia térmica del paciente ante el efecto frío.",
+                    explanation: "Los polvos obstruyen poros y el gel refrescante molesta, siendo el aceite el medio más aceptado.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["poros", "refres", "aceite", "polvos", "obstru", "molest", "siendo", "medio", "acepta", "evalua"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Seguridad farmacológica",
+                    title: "Riesgos y efectos adversos de los AINE sistémicos",
+                    instruction: "Distingue las tres complicaciones frecuentes asociadas a la administración oral de AINE.",
+                    items: [
+                        { text: "Problemas gastrointestinales como gastritis, hemorragias y úlceras duodenales en un 15%", correct: true },
+                        { text: "Alteraciones renales como nefritis y edemas cardiovasculares por retención de agua y sal", correct: true },
+                        { text: "Reacciones alérgicas como urticaria, broncoespasmo o asma y mayor riesgo en ancianos", correct: true },
+                        { text: "Regeneración acelerada del cartílago articular sin ningún riesgo digestivo ni renal", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca los efectos gástricos, renales/cardiovasculares y alérgicos, especialmente en mayores.",
+                    explanation: "Los AINE orales conllevan riesgo gastrointestinal, daño renal y reacciones alérgicas relevantes."
+                },
+                {
+                    type: 'text',
+                    badge: "Toxicidad tópica",
+                    title: "Peligros del acónito y mezclas farmacológicas ilógicas",
+                    instruction: "Cuestiona el empleo de preparados con acónito o mezclas imprudentes como tiomucasa inadecuada.",
+                    tutor: "Considera la absorción transdérmica de sustancias tóxicas y su capacidad de amplificar infecciones.",
+                    explanation: "Evitar el acónito impide intoxicación por alcaloides, mientras la prudencia previene necrosis.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["aconit", "alcalo", "necros", "evitar", "impide", "intoxi", "mientr", "pruden", "previe", "cuesti"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Confusión técnica",
+                    title: "Diferencia crítica entre frotación y fricción",
+                    instruction: "Completar la frase<br><br>La _________ actúa superficialmente deslizando la mano sobre la piel para generar calor, mientras la ________ adhiere los dedos para mover planos _________ sin resbalar.",
+                    blanks: ["frotación", "fricción", "profundos"],
+                    tutor: "Recuerda qué maniobra resbala por la epidermis y cuál arrastra el tejido subcutáneo.",
+                    explanation: "Separar la frotación superficial de la fricción sobre planos profundos evita errores técnicos."
+                },
+                {
+                    type: 'text',
+                    badge: "Riesgo articular agudo",
+                    title: "Error de manipular una presunta luxación en camilla",
+                    instruction: "Señala por qué está prohibido masajear o intentar reducir una articulación ante sospecha de luxación.",
+                    tutor: "Contempla la regla de mantener la articulación en la posición encontrada y derivar de urgencia.",
+                    explanation: "Ante sospecha de luxación se debe suspender el masaje, inmovilizar y buscar atención médica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["luxaci", "suspen", "inmovi", "ante", "sospec", "debe", "masaje", "buscar", "atenci", "medica"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Errores de manipulación",
+                    title: "Fallas comunes al aplicar pinzas, vaciaje y calor",
+                    instruction: "Reconoce las tres prácticas incorrectas que comprometen la seguridad tisular durante la sesión.",
+                    items: [
+                        { text: "Pinzar o retorcer directamente la piel sobre lesiones activas e inflamadas de acné", correct: true },
+                        { text: "Aplicar mantas térmicas o calor externo encima de una crema de efecto calor contraindicada", correct: true },
+                        { text: "Ejecutar maniobras de vaciaje venoso sin esperar 8 segundos ni respetar el sentido centrípeto", correct: true },
+                        { text: "Colocar una almohadilla bajo la tibia distal en decúbito prono para relajar la espalda", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica el daño en acné activo, el exceso térmico con cremas y el error en el vaciaje.",
+                    explanation: "Evitar pinzar acné, no sumar calor indebido y respetar pausas de vaciaje previene lesiones."
+                },
+                {
+                    type: 'text',
+                    badge: "Riesgos en camilla ancha",
+                    title: "Impacto de la distancia del paciente al borde",
+                    instruction: "Analiza cómo una camilla demasiado ancha o un paciente alejado del borde perjudican al masoterapeuta.",
+                    tutor: "Aborda la pérdida de alineación vertebral cuando los brazos deben estirarse lejos del cuerpo.",
+                    explanation: "Alejar al usuario del borde obliga a una flexión forzada del tronco generando sobrecarga espinal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["borde", "flexio", "sobrec", "alejar", "usuari", "obliga", "forzad", "tronco", "genera", "espina"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Mitos de bioseguridad",
+                    title: "Creencias erróneas sobre guantes, alcohol y heridas",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El empleo de guantes descartables no reemplaza nunca el lavado de manos del masoterapeuta", color: "green" },
+                        { text: "Las heridas abiertas en la piel permiten aplicar fricción profunda si se usa aceite vegetal", color: "red" },
+                        { text: "El alcohol en gel no sustituye el lavado con agua y jabón cuando hay suciedad visible", color: "green" },
+                        { text: "La vacuna contra la hepatitis B carece de importancia en la práctica masoterapéutica", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la relación entre guantes y lavado, heridas abiertas, suciedad visible y vacunación.",
+                    explanation: "Recordar que el guante no suple el lavado y evitar heridas abiertas garantiza bioseguridad."
+                },
+                {
+                    type: 'text',
+                    badge: "Sobreuso de sustancias",
+                    title: "Exceso de medicamentos tópicos en sesiones largas",
+                    instruction: "Juzga el error de reaplicar repetidamente fármacos tópicos para mejorar el deslizamiento en masajes largos.",
+                    tutor: "Reflexiona sobre la acumulación sistémica y la alternativa segura de usar lubricante inerte.",
+                    explanation: "Respetar el prospecto y la dosis obliga a usar un lubricante neutro si falta deslizamiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["prospe", "dosis", "lubric", "respet", "obliga", "usar", "neutro", "falta", "desliz", "juzga"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Adaptación postural",
+                    title: "Atención a paciente con cardiopatía o enfermedad pulmonar",
+                    instruction: "Resuelve qué posición elegir y qué apoyo brindar si un paciente no tolera estar acostado.",
+                    tutor: "Orienta el uso de la silla con soporte frontal para relajar la musculatura dorsal superior.",
+                    explanation: "Ubicar al paciente en sedestación con apoyo anterior relaja la zona paravertebral sin ahogo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sedest", "anteri", "parave", "ubicar", "pacien", "apoyo", "relaja", "zona", "ahogo", "resuel"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Ajuste en decúbito prono",
+                    title: "Paciente con hiperlordosis lumbar y molestias en rodillas",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Colocar una toalla bajo las espinas ilíacas anterosuperiores atenúa la hiperlordosis lumbar", color: "green" },
+                        { text: "En decúbito prono se debe forzar la extensión máxima del cuello sin apoyo ni hueco facial", color: "red" },
+                        { text: "Un rodillo en la zona distal de la tibia alivia la tensión lumbar y la presión rotuliana", color: "green" },
+                        { text: "El paciente debe permanecer en el centro exacto de una camilla muy ancha lejos del terapeuta", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma los apoyos ilíacos y tibiales para descargar la zona lumbar y las rótulas.",
+                    explanation: "Ajustar apoyos en ilíacas y zona distal de tibia reduce la hiperlordosis en prono."
+                },
+                {
+                    type: 'text',
+                    badge: "Dolor reumático",
+                    title: "Elección de AINE tópico en paciente con gastritis previa",
+                    instruction: "Precisa las ventajas de indicar un AINE por vía tópica frente a la vía oral en antecedentes gástricos.",
+                    tutor: "Abarca las concentraciones locales en líquido sinovial y la baja tasa de prurito o sarpullido.",
+                    explanation: "El AINE tópico concentra fármaco en dermis y líquido sinovial con efectos adversos leves.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["dermis", "sinovi", "leves", "aine", "topico", "concen", "farmac", "liquid", "efecto", "advers"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Protocolo en punto gatillo",
+                    title: "Manejo de banda tensa miofascial en trapecio",
+                    instruction: "Puntualiza los tres criterios correctos para aplicar presión estática sobre un punto gatillo.",
+                    items: [
+                        { text: "Aplicar presión digital suave y gradualmente creciente sobre el punto sensible", correct: true },
+                        { text: "Aumentar la presión al percibir disminución de tensión hasta hallar una nueva barrera", correct: true },
+                        { text: "Repetir la maniobra hasta que la presión aplicada sobre el punto resulte indolora", correct: true },
+                        { text: "Mantener golpes bruscos de percusión cubital continua aunque aumente el espasmo", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la progresión suave, el avance por barreras de liberación y el cese del dolor.",
+                    explanation: "Progresar en la presión estática superando cada barrera logra un punto indoloro."
+                },
+                {
+                    type: 'text',
+                    badge: "Caso dermatológico",
+                    title: "Paciente con lesiones activas de acné en espalda",
+                    instruction: "Dictamina qué maniobras específicas deben evitarse directamente sobre una espalda con acné inflamado.",
+                    tutor: "Contempla las precauciones derivadas de la pinza rodada o de Jacquet y Leroy sobre piel inflamada.",
+                    explanation: "Evitar pinzar, retorcer o frotar lesiones de acné previene mayor irritación cutánea.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["pinzar", "retorc", "irrita", "evitar", "frotar", "lesion", "acne", "previe", "mayor", "cutane"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Cuidado térmico",
+                    title: "Usuario tratado con crema de efecto calor en lumbar",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Si el prospecto contraindica calor externo, deben alejarse mantas eléctricas y bolsas calientes", color: "green" },
+                        { text: "Cubrir la crema efecto calor con una almohadilla eléctrica al máximo acelera la analgesia segura", color: "red" },
+                        { text: "El mentol o alcanfor tópico exige respetar advertencias, dosis y superficie del prospecto", color: "green" },
+                        { text: "Para un masaje de 60 minutos se debe reponer crema medicamentosa cada cinco minutos", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa las incompatibilidades entre cremas térmicas, fuentes de calor y límites de prospecto.",
+                    explanation: "Evitar fuentes de calor externo y respetar cada prospecto previene quemaduras y toxicidad."
+                },
+                {
+                    type: 'text',
+                    badge: "Masaje a domicilio",
+                    title: "Adaptación del entorno en la vivienda del cliente",
+                    instruction: "Prioriza los recursos indispensables que debe llevar el masoterapeuta al brindar atención domiciliaria.",
+                    tutor: "Evalúa cómo recrear una experiencia sensorial agradable fuera del consultorio fijo.",
+                    explanation: "Llevar camilla portátil, aceites esenciales y música suave cuida el servicio domiciliario.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["portat", "esenci", "musica", "llevar", "camill", "aceite", "suave", "cuida", "servic", "domici"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Experiencia sensorial",
+                    title: "Acondicionamiento del gabinete para paciente estresado",
+                    instruction: "Determina las tres condiciones ambientales recomendadas para favorecer la relajación en consulta.",
+                    items: [
+                        { text: "Iluminación anaranjada o amarilla indirecta evitando focos blancos cenitales", correct: true },
+                        { text: "Música suave y ambiente limpio libre de olores a comida o productos químicos", correct: true },
+                        { text: "Biombo separador para preservar la intimidad y temperatura entre 21 y 24 grados", correct: true },
+                        { text: "Corriente de aire frío directo desde el piso hacia la espalda descubierta del cliente", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la luz cálida indirecta, la limpieza acústica/olfativa y la privacidad térmica.",
+                    explanation: "Combinar luz cálida, música suave y biombo de intimidad transforma la sesión en bienestar."
+                },
+                {
+                    type: 'text',
+                    badge: "Emergencia traumatológica",
+                    title: "Deportista con deformidad articular tras caída reciente",
+                    instruction: "Establece el protocolo inmediato ante un usuario que acude con sospecha de luxación de hombro.",
+                    tutor: "Explica por qué no debe tocarse ni movilizarse la articulación antes de la evaluación médica.",
+                    explanation: "Corresponde suspender la sesión, dejar la articulación en su posición y derivar urgente.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["posici", "suspen", "urgent", "corres", "sesion", "dejar", "articu", "deriva", "establ", "protoc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Selección de maniobra",
+                    title: "Inicio y cierre de sesión con tejidos fríos y contracturados",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La frotación rápida con manos abiertas calienta la piel al inicio o cuando baja su temperatura", color: "green" },
+                        { text: "Las maniobras fuertes, rápidas y poco profundas producen un efecto sedante y relajante", color: "red" },
+                        { text: "Los pases neurocutáneos con yemas de dedos se emplean al comienzo y al final de un pasaje", color: "green" },
+                        { text: "El roce nudillar se aplica siempre de forma agresiva sobre zonas con heridas abiertas", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la frotación térmica, los pases neurocutáneos y la diferencia entre tono y relax.",
+                    explanation: "Iniciar con frotación térmica y cerrar con pases neurocutáneos ordena el estímulo sensitivo."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Protocolo de bioseguridad",
+                    title: "Pasos de higiene de manos antes de tocar al paciente",
+                    instruction: "Coordina los tres pasos obligatorios de preparación higiénica de manos y piel previa al masaje.",
+                    items: [
+                        { text: "Retirar anillos o pulseras y verificar que las uñas estén cortas y limpias", correct: true },
+                        { text: "Lavar con agua y jabón si hay suciedad visible o aplicar alcohol en gel frotando 20 segundos", correct: true },
+                        { text: "Limpiar la piel de la zona a tratar antes del procedimiento y desinfectar elementos", correct: true },
+                        { text: "Reutilizar la misma funda desechable de camilla entre dos pacientes sin cambiarla", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona el retiro de joyas, la técnica de 20 segundos y la limpieza de piel y camilla.",
+                    explanation: "Sin anillos, con lavado de 20 segundos y limpieza cutánea previa se previenen contagios."
+                },
+                {
+                    type: 'text',
+                    badge: "Posturas del masoterapeuta",
+                    title: "Ejecución de ataque de esgrima y postura con flexión de codo",
+                    instruction: "Instruye cómo posicionar pies, rodillas, brazos y peso corporal en ambas posturas ergonómicas.",
+                    tutor: "Detalla el pie delantero paralelo a la camilla y el uso del codo pegado al abdomen para comprimir.",
+                    explanation: "En ataque de esgrima flexiona la rodilla al avanzar y en flexión apoya el codo al abdomen.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["esgrim", "rodill", "abdome", "ataque", "flexio", "avanza", "apoya", "codo", "instru", "posici"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Técnica de roce",
+                    title: "Ángulos de incidencia y pausa en vaciaje venoso",
+                    instruction: "Completar la frase<br><br>El roce superficial se realiza con ángulo menor a _____ grados, el profundo entre 35 y _____ grados, y en el vaciaje centrípeto se esperan _____ segundos entre pasadas.",
+                    blanks: ["15", "40", "8"],
+                    tutor: "Recuerda los grados exactos de entrada manual y el tiempo de llenado venoso.",
+                    explanation: "Ajustar ángulos de 15 a 40 grados y esperar 8 segundos optimiza el roce y el vaciaje."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Ejecución de fricciones",
+                    title: "Aplicación unimanual, bimanual, continua y alternada",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "En la fricción los dedos no resbalan sobre la epidermis sino que deslizan la piel sobre planos profundos", color: "green" },
+                        { text: "La fricción continua ocurre cuando termina una mano y recién luego comienza la otra", color: "red" },
+                        { text: "La fricción puede ejecutarse en dirección circular, longitudinal o transversal en sentido centrípeto", color: "green" },
+                        { text: "En presencia de inflamación está prohibido usar fricciones suaves superficiales bajo todo concepto", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa el arrastre de planos, la diferencia entre continua y alternada y los tres sentidos.",
+                    explanation: "Deslizar la piel sin resbalar en forma continua o alternada y centrípeta define la fricción."
+                },
+                {
+                    type: 'text',
+                    badge: "Técnicas de amasamiento",
+                    title: "Ejecución de palmopalmar, pulgorradial y pinza rodada",
+                    instruction: "Prescribe los movimientos de dedos y palmas para realizar estas tres variantes de amasamiento.",
+                    tutor: "Abarca la desviación radial-cubital, el pellizqueo entre pulgar e índice y el avance rodado.",
+                    explanation: "Alternar palmopalmar, pellizco pulgorradial y pinza rodada moviliza piel y masa muscular.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["palmop", "pulgor", "pinza", "altern", "pelliz", "rodada", "movili", "piel", "masa", "muscul"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Maniobras especiales",
+                    title: "Ejecución de presión contrariada, vibración y percusión",
+                    instruction: "Compila las tres pautas técnicas correctas al ejecutar presión, vibración manual y percusión.",
+                    items: [
+                        { text: "En presión contrariada aplicar fuerza creciente hacia el eje longitudinal articular con manos abiertas", correct: true },
+                        { text: "En vibración generar pequeñas oscilaciones desde el antebrazo sin tensar en exceso hombro y brazo", correct: true },
+                        { text: "En percusión aplicar golpes breves perpendiculares alternando y separando las manos de la piel", correct: true },
+                        { text: "En vibración bloquear rígidamente toda la columna dorsal conteniendo la respiración diez minutos", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la fuerza axial propioceptiva, el origen antebraquial de la vibración y el rebote percusivo.",
+                    explanation: "Aplicar presión axial, vibración desde antebrazo y percusión alternada precisa la técnica."
+                },
+                {
+                    type: 'text',
+                    badge: "Postura en camilla",
+                    title: "Posiciones inclinada, sobre la camilla y longitudinal-transversal",
+                    instruction: "Guía la colocación de pelvis, rodillas y talón trasero al trabajar sobre el lado opuesto o cercano.",
+                    tutor: "Ordenar cuándo bascula la pelvis con rodillas extendidas y cuándo se eleva el talón trasero al inclinar.",
+                    explanation: "Bascular la pelvis, elevar el talón trasero y formar ángulo con los brazos protege la espalda.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["pelvis", "talon", "angulo", "bascul", "elevar", "traser", "formar", "brazos", "proteg", "espald"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Aplicación de tópicos",
+                    title: "Uso práctico de aceites, cremas y toallas descartables",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Las zonas del cuerpo que no están recibiendo masaje deben cubrirse con sábanas o mantas", color: "green" },
+                        { text: "Los restos de cremas o aceites al finalizar deben dejarse empapados sin secar al paciente", color: "red" },
+                        { text: "Para un efecto relajante puede mezclarse un aceite vegetal con un aceite esencial adecuado", color: "green" },
+                        { text: "Si falta deslizamiento con un fármaco tópico se debe duplicar la dosis del medicamento", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la cobertura térmica de zonas libres, el uso de toallas descartables y aceites.",
+                    explanation: "Cubrir con sábanas, usar aceites compatibles y retirar restos con toallas descartables cuida el trato."
+                },
+                {
+                    type: 'text',
+                    badge: "Registro y seguimiento",
+                    title: "Examen previo, historia clínica y evaluación funcional",
+                    instruction: "Desglosa los pasos clínicos previos de inspección, palpación e historia clínica antes de masajear.",
+                    tutor: "Enseña cómo verificar la funcionalidad del segmento e identificar pacientes con riesgo infeccioso.",
+                    explanation: "Completar historia clínica, inspección visual y palpación funcional fundamenta el tratamiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["inspec", "palpac", "histor", "comple", "clinic", "visual", "funcio", "fundam", "tratam", "desglo"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cierre de la sesión",
+                    title: "Pasos finales de aseo, higiene y renovación del gabinete",
+                    instruction: "Reúne las tres acciones finales obligatorias tras concluir la sesión de masoterapia en gabinete.",
+                    items: [
+                        { text: "Retirar restos de aceites o cremas con toallas descartables y ofrecer aseo al paciente", correct: true },
+                        { text: "Higienizar las manos del masoterapeuta con agua y jabón o alcohol en gel al finalizar", correct: true },
+                        { text: "Renovar la funda desechable de la camilla y ventilar el ambiente antes del siguiente turno", correct: true },
+                        { text: "Dejar la camilla sin limpiar y guardar las toallas usadas para el próximo usuario", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la limpieza del usuario, el lavado final de manos y el recambio de camilla y aire.",
+                    explanation: "Limpiar con toallas, repetir la higiene de manos y renovar la funda cierra con calidad."
+                }
+            ]
+        };
 
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Posicionamiento',
-            title: 'Concepto general',
-            instruction: 'Explica qué se entiende por posicionamiento en el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('posicionamiento') || v.includes('masaje')) c++;
-                if (v.includes('refiere') || v.includes('correcta')) c++;
-                if (v.includes('paciente') || v.includes('masajista') || v.includes('comodidad')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en la postura del paciente y del masajista.',
-            explanation: 'El posicionamiento en el masaje se refiere a la correcta colocación del paciente y del masajista para garantizar comodidad, seguridad y eficacia durante la aplicación de las técnicas.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica del masaje',
-            title: 'Importancia del posicionamiento',
-            instruction: 'Explica por qué el posicionamiento adecuado es fundamental durante una sesión de masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('posicionamiento')) c++;
-                if (v.includes('adecuado') || v.includes('fundamental')) c++;
-                if (v.includes('innecesarias') || v.includes('paciente') || v.includes('masajista')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en prevención de molestias.',
-            explanation: 'El posicionamiento adecuado es fundamental porque permite aplicar las maniobras correctamente, evita tensiones innecesarias y cuida tanto al paciente como al masajista.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Posiciones',
-            title: 'Posición del paciente',
-            instruction: 'Marcá las posiciones utilizadas durante el masaje.',
-            items: [
-                { text: 'Decúbito dorsal', correct: true },
-                { text: 'Decúbito ventral', correct: true },
-                { text: 'Decúbito lateral', correct: true },
-                { text: 'Posición de pie', correct: false }
-            ],
-            tutor: 'Pensá en posiciones sobre la camilla.',
-            explanation: 'Las distintas posiciones permiten acceder a diferentes zonas del cuerpo.'
-        },
-        {
-            type: 'text',
-            badge: 'Rol del masajista',
-            title: 'Postura corporal',
-            instruction: ' Describí cómo debe ser la postura del masajista durante el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('postura') || v.includes('masajista')) c++;
-                if (v.includes('estable') || v.includes('equilibrada')) c++;
-                if (v.includes('corporal') || v.includes('sobrecargas') || v.includes('trabajo') || v.includes('eficiente')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en postura saludable.',
-            explanation: 'La postura del masajista debe ser estable y equilibrada, manteniendo una correcta alineación corporal para evitar sobrecargas y permitir un trabajo eficiente.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Conceptos básicos',
-    title: 'Completar frases',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. Un buen posicionamiento favorece la __________ del masaje.<br>' +
-        '2. La postura correcta del masajista previene __________ físicas.<br>',
-    blanks: ['eficacia', 'lesiones'],
-    tutor: 'Pensá en beneficio y cuidado.',
-    explanation: 'El posicionamiento adecuado beneficia tanto la calidad del masaje como la salud del masajista.'
-},
-        {
-            type: 'text',
-            badge: 'Maniobras',
-            title: 'Concepto general',
-            instruction: 'Explica qué se entiende por maniobras de masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('maniobras') || v.includes('movimiento')) &&
-                    (v.includes('masaje') || v.includes('aplican') || v.includes('manos') || v.includes('tejidos'))
-                );
-            },
-            tutor: 'Pensá en los movimientos de las manos.',
-            explanation: 'Las maniobras de masaje son los distintos movimientos y técnicas que se aplican con las manos para producir efectos terapéuticos sobre los tejidos.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Clasificación',
-            title: 'Maniobras básicas',
-            instruction: 'Seleccioná las maniobras básicas del masaje.',
-            items: [
-                { text: 'Deslizamiento', correct: true },
-                { text: 'Inmovilización', correct: false },
-                { text: 'Amasamiento', correct: true },
-                { text: 'Percusión', correct: true }
-            ],
-            tutor: 'Pensá en maniobras manuales.',
-            explanation: 'Las maniobras básicas se combinan según el objetivo del masaje.'
-        },
-        {
-            type: 'text',
-            badge: 'Tópicos',
-            title: 'Uso en el masaje',
-            instruction: 'Explica para qué se utilizan los tópicos durante el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('utilizan') || v.includes('facilitar') || v.includes('deslizamiento')) c++;
-                if (v.includes('comodidad') || v.includes('potenciar') || v.includes('determinados') || v.includes('masaje')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en cremas y aceites.',
-            explanation: 'Los tópicos se utilizan para facilitar el deslizamiento de las manos, mejorar la comodidad y potenciar determinados efectos del masaje.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Conceptos clave',
-            title: 'Posicionamiento y maniobras',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Los tópicos dificultan el deslizamiento', color: 'red' },
-                { text: 'Los tópicos dificultan el deslizamiento', color: 'green' },
-                { text: 'Las maniobras son movimientos manuales específicos', color: 'green' }
-            ],
-            tutor: 'La técnica comienza con una buena posición.',
-            explanation: 'El correcto posicionamiento y uso de maniobras y tópicos optimiza la práctica del masaje.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis inicial',
-            title: 'Posicionamiento, maniobras y tópicos',
-            instruction: 'Integra los conceptos principales sobre posicionamiento, maniobras y uso de tópicos en el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('posicionamiento') || v.includes('adecuado')) &&
-                    (v.includes('correcta') || v.includes('maniobras') || v.includes('masajista'))
-                );
-            },
-            tutor: 'Pensá en práctica integral.',
-            explanation: 'El posicionamiento adecuado, la correcta aplicación de maniobras y el uso apropiado de tópicos son elementos fundamentales para lograr un masaje eficaz, seguro y cómodo tanto para el paciente como para el masajista.'
-        }
-    ],
-
-    // ===================== ANÁLISIS =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Posicionamiento',
-            title: 'Análisis funcional',
-            instruction: 'Analizá por qué el posicionamiento correcto es clave para la eficacia del masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('posicionamiento') || v.includes('correct')) &&
-                    (v.includes('clave') || v.includes('permite') || v.includes('acceder') || v.includes('adecuadamente') || v.includes('paciente'))
-                );
-            },
-            tutor: 'Pensá en acceso a la zona y cuidado corporal.',
-            explanation: 'El posicionamiento correcto es clave porque permite acceder adecuadamente a las zonas a trabajar, aplicar las maniobras con precisión y reducir riesgos tanto para el paciente como para el masajista.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica profesional',
-            title: 'Cuidado del masajista',
-            instruction: 'Analizá por qué una mala postura del masajista puede afectar la calidad del masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('mala') || v.includes('postura') || v.includes('masajista')) &&
-                    v.includes('generar') &&
-                    (v.includes('fatiga') || v.includes('sobrecargas') || v.includes('masaje'))
-                );
-            },
-            tutor: 'Pensá en sobrecargas y control del movimiento.',
-            explanation: 'Una mala postura del masajista puede generar fatiga y sobrecargas musculares, lo que reduce el control de las maniobras y afecta la continuidad y calidad del masaje.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Consecuencias funcionales',
-            title: 'Posicionamiento inadecuado',
-            instruction: 'Marcá las posibles consecuencias de un posicionamiento inadecuado durante el masaje.',
-            items: [
-                { text: 'Disminución de la eficacia', correct: true },
-                { text: 'Molestias para el paciente', correct: true },
-                { text: 'Mayor esfuerzo físico del masajista', correct: true },
-                { text: 'Mejor aplicación de las maniobras', correct: false }
-            ],
-            tutor: 'Pensá en el impacto negativo.',
-            explanation: 'Un posicionamiento incorrecto afecta la eficacia y el cuidado corporal durante la práctica.'
-        },
-        {
-            type: 'text',
-            badge: 'Maniobras',
-            title: 'Análisis técnico',
-            instruction: 'Analizá por qué las maniobras deben adaptarse a la zona y al objetivo del masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('maniobras') || v.includes('adaptarse')) &&
-                    (v.includes('objetivo') || v.includes('masaje')) &&
-                    (v.includes('tejido') || v.includes('requiere') || v.includes('molestias'))
-                );
-            },
-            tutor: 'Pensá en profundidad y efecto.',
-            explanation: 'Las maniobras deben adaptarse a la zona y al objetivo del masaje porque cada tejido responde de manera diferente y requiere una técnica específica para lograr el efecto deseado sin generar molestias.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Análisis conceptual',
-    title: 'Completar ideas',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. El posicionamiento adecuado mejora la __________ del masaje.<br>' +
-        '2. La adaptación de las maniobras previene __________ innecesarias.<br>',
-    blanks: ['eficacia', 'molestias'],
-    tutor: 'Pensá en calidad y cuidado.',
-    explanation: 'El análisis del posicionamiento y las maniobras permite una práctica más segura y efectiva.'
-},
-        {
-            type: 'text',
-            badge: 'Uso de tópicos',
-            title: 'Análisis funcional',
-            instruction: 'Analizá por qué el uso de tópicos facilita la aplicación de las maniobras.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('facilita') || v.includes('deslizamiento')) &&
-                    (v.includes('manos') || v.includes('reduce') || v.includes('comodidad') || v.includes('paciente') || v.includes('maniobras'))
-                );
-            },
-            tutor: 'Pensá en contacto manual.',
-            explanation: 'El uso de tópicos facilita el deslizamiento de las manos, reduce la fricción y mejora la comodidad del paciente, permitiendo una aplicación más fluida y controlada de las maniobras.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Selección técnica',
-            title: 'Tópicos y maniobras',
-            instruction: 'Seleccioná los criterios a tener en cuenta al elegir un tópico.',
-            items: [
-                { text: 'Tipo de piel', correct: true },
-                { text: 'Objetivo del masaje', correct: true },
-                { text: 'Preferencia del masajista únicamente', correct: false },
-                { text: 'Zona a trabajar', correct: true }
-            ],
-            tutor: 'Pensá en adecuación y cuidado.',
-            explanation: 'La correcta elección del tópico mejora la eficacia y la experiencia del masaje.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica integral',
-            title: 'Relación técnica–posición',
-            instruction: 'Analiza cómo el posicionamiento influye en la correcta ejecución de las maniobras.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('posicionamiento') || v.includes('adecuado') || v.includes('estabilidad')) &&
-                    (v.includes('ejecutar') || v.includes('maniobras') || v.includes('control') || v.includes('esfuerzo'))
-                );
-            },
-            tutor: 'Pensá en estabilidad corporal.',
-            explanation: 'El posicionamiento adecuado brinda estabilidad y alineación corporal, lo que permite ejecutar las maniobras con mayor control, precisión y menor esfuerzo físico.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Juicio crítico',
-            title: 'Posicionamiento y técnica',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El posicionamiento influye en la eficacia del masaje', color: 'green' },
-                { text: 'El uso de tópicos mejora el deslizamiento', color: 'green' },
-                { text: 'Las maniobras pueden aplicarse igual en cualquier zona', color: 'red' }
-            ],
-            tutor: 'La técnica se apoya en una buena base corporal.',
-            explanation: 'El análisis crítico muestra la interdependencia entre posición, maniobras y tópicos.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis crítica',
-            title: 'Práctica consciente del masaje',
-            instruction: 'Fundamenta por qué el análisis crítico del posicionamiento, las maniobras y los tópicos es clave en la práctica del masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anali') || v.includes('elementos')) &&
-                    (v.includes('clave') || v.includes('masaje') || v.includes('resultados'))
-                );
-            },
-            tutor: 'Pensá en práctica profesional.',
-            explanation: 'El análisis crítico de estos elementos es clave porque permite aplicar el masaje de forma consciente, segura y eficaz, cuidando al paciente y al masajista y optimizando los resultados de la intervención.'
-        }
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Escenario corporal',
-            title: 'Posicionamiento inicial',
-            instruction: 'Describí la situación y explica por qué un correcto posicionamiento inicial es clave antes de comenzar el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('posicion') ||
-                    (
-                        (v.includes('inicial') || v.includes('clave') || v.includes('prepara')) &&
-                        (v.includes('cuerpo') || v.includes('comodidad') || v.includes('maniobras')) &&
-                        (v.includes('realicen') || v.includes('forma') || v.includes('eficaz') || v.includes('comienzo'))
-                    )
-                );
-            },
-            tutor: 'Pensá en preparación y comodidad.',
-            explanation: 'El posicionamiento inicial es clave porque prepara el cuerpo para el masaje, asegura comodidad y permite que las maniobras se realicen de forma eficaz y segura desde el comienzo.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Evaluación del escenario',
-            title: 'Postura del masajista',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La postura del masajista influye en la calidad del masaje', color: 'green' },
-                { text: 'Una postura incómoda no afecta la técnica', color: 'red' },
-                { text: 'La ergonomía previene sobrecargas', color: 'green' }
-            ],
-            tutor: 'Cuidar la postura también es parte de la técnica.',
-            explanation: 'El escenario muestra la importancia de la postura y la ergonomía durante la sesión.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario práctico',
-            title: 'Elección de maniobras',
-            instruction: 'Analizá la situación y explicá por qué las maniobras deben seleccionarse según la zona a trabajar.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('maniobras') || v.includes('seleccionarse')) &&
-                    (v.includes('zona') || v.includes('corporal') || v.includes('aplicaci'))
-                );
-            },
-            tutor: 'Pensá en el tipo de tejido.',
-            explanation: 'Las maniobras deben seleccionarse según la zona porque cada región corporal presenta características diferentes que requieren una aplicación específica para lograr el efecto deseado'
-        },
-        {
-            type: 'checklist',
-            badge: 'Lectura del caso',
-            title: 'Ajustes necesarios',
-            instruction: 'Marca los ajustes que deben realizarse durante el masaje según el escenario.',
-            items: [
-                { text: 'Modificar el posicionamiento', correct: true },
-                { text: 'Mantener la misma técnica sin evaluar', correct: false },
-                { text: 'Cambiar la maniobra aplicada', correct: true },
-                { text: 'Ajustar la postura del masajista', correct: true }
-            ],
-            tutor: 'Pensá en adaptación constante.',
-            explanation: 'La práctica del masaje requiere ajustes continuos según la respuesta corporal.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario de aplicación',
-            title: 'Uso de tópicos',
-            instruction: 'Explica cómo una actividad física leve puede beneficiar la circulación sanguínea.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('uso') || v.includes('importante') || v.includes('facilita')) &&
-                    (v.includes('deslizamiento') || v.includes('fricc') || v.includes('paciente'))
-                );
-            },
-            tutor: 'Pensá en fricción y comodidad.',
-            explanation: 'El uso de tópicos es importante porque facilita el deslizamiento, reduce la fricción y mejora el confort del paciente durante la aplicación de las maniobras.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Análisis del caso',
-            title: 'Maniobras y tópicos',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Los tópicos facilitan el deslizamiento', color: 'green' },
-                { text: 'Las maniobras no se adaptan a la zona', color: 'red' },
-                { text: 'El uso de tópicos mejora la comodidad', color: 'green' }
-            ],
-            tutor: 'La elección correcta mejora la experiencia del masaje.',
-            explanation: 'El escenario destaca la relación entre maniobras y uso de tópicos.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario de ajuste',
-            title: 'Cambio de posición',
-            instruction: 'Analizá por qué puede ser necesario cambiar la posición del paciente durante la sesión.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('necesario') || v.includes('cambiar')) &&
-                    (v.includes('posici') || v.includes('paciente') || v.includes('zonas') || v.includes('maniobras'))
-                );
-            },
-            tutor: 'Pensá en la continuidad del trabajo.',
-            explanation: 'Puede ser necesario cambiar la posición del paciente para acceder mejor a determinadas zonas, mejorar la comodidad y asegurar la correcta aplicación de las maniobras.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Estrategias de intervención',
-            title: 'Posicionamiento adecuado',
-            instruction: 'Seleccioná acciones que favorezcan un posicionamiento adecuado durante el masaje.',
-            items: [
-                { text: 'Uso de apoyos y almohadas', correct: true },
-                { text: 'Posturas forzadas', correct: false },
-                { text: 'Ajuste de la altura de la camilla', correct: true },
-                { text: 'Ignorar la comodidad del paciente', correct: false }
-            ],
-            tutor: 'Pensá en ergonomía y confort.',
-            explanation: 'El posicionamiento adecuado mejora la eficacia y la seguridad del masaje.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario profesional',
-            title: 'Práctica consciente',
-            instruction: 'Explica cómo una práctica consciente mejora la calidad del masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('consciente') || v.includes('permite')) &&
-                    (v.includes('ajustar') || v.includes('postura') || v.includes('maniobras')) &&
-                    (v.includes('tiempo') || v.includes('mejorando') || v.includes('seguridad'))
-                );
-            },
-            tutor: 'Pensá en atención al proceso.',
-            explanation: 'Una práctica consciente permite ajustar postura, maniobras y uso de tópicos en tiempo real, mejorando la calidad, la seguridad y la eficacia del masaje.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Cierre del bloque',
-            title: 'Escenarios del masaje',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El posicionamiento adecuado mejora el masaje', color: 'green' },
-                { text: 'El uso de tópicos favorece el deslizamiento', color: 'green' },
-                { text: 'Las maniobras se aplican sin considerar el contexto', color: 'red' }
-            ],
-            tutor: 'La técnica se adapta a cada situación.',
-            explanation: 'Los escenarios reflejan la importancia de adaptar la técnica a cada contexto.'
-        }
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Preparación de la sesión',
-            title: 'Posicionamiento inicial',
-            instruction: 'Marcá las acciones necesarias para un correcto posicionamiento antes de comenzar el masaje.',
-            items: [
-                { text: 'Comenzar sin evaluar postura', correct: false },
-                { text: 'Ajustar la altura de la camilla', correct: true },
-                { text: 'Colocar apoyos según necesidad', correct: true },
-                { text: 'Verificar comodidad del paciente', correct: true }
-            ],
-            tutor: 'Pensá en seguridad y confort.',
-            explanation: 'Un correcto posicionamiento inicial garantiza una práctica segura y eficaz.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica corporal',
-            title: 'Postura del masajista',
-            instruction: 'Explica cómo debe ubicarse el masajista para aplicar maniobras de forma eficiente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('masajista') || v.includes('mantener') || v.includes('postura') || v.includes('equilibrada')) &&
-                    (v.includes('alineada') || v.includes('firme') || v.includes('movimientos') || v.includes('sobrecargas'))
-                );
-            },
-            tutor: 'Pensá en la alineación corporal.',
-            explanation: 'El masajista debe mantener una postura equilibrada y alineada, con apoyo firme y movimientos controlados, para aplicar las maniobras con precisión y evitar sobrecargas físicas.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Aplicación correcta',
-    title: 'Postura y posicionamiento',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. Una postura correcta del masajista previene __________ físicas.<br>' +
-        '2. El posicionamiento adecuado mejora la __________ del masaje.<br>',
-    blanks: ['lesiones', 'eficacia'],
-    tutor: 'Pensá en cuidado y calidad.',
-    explanation: 'La postura y el posicionamiento influyen directamente en la calidad del masaje.'
-},
-        {
-            type: 'traffic',
-            badge: 'Evaluación práctica',
-            title: 'Posición y técnica',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El posicionamiento adecuado favorece la aplicación de maniobras', color: 'green' },
-                { text: 'La postura del masajista no influye en el masaje', color: 'red' },
-                { text: 'El uso de apoyos mejora la comodidad', color: 'green' }
-            ],
-            tutor: 'La técnica se sostiene desde la postura.',
-            explanation: 'La práctica confirma la importancia del posicionamiento y la postura.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica técnica',
-            title: 'Selección de maniobras',
-            instruction: 'Explica cómo seleccionar maniobras según la zona a trabajar.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('maniobras') || v.includes('seleccionan')) &&
-                    (v.includes('zona') || v.includes('objetivo') || v.includes('adaptando') || v.includes('molestias'))
-                );
-            },
-            tutor: 'Pensá en características corporales.',
-            explanation: 'Las maniobras se seleccionan según la zona y el objetivo del masaje, adaptando la presión y el tipo de movimiento al tejido para lograr el efecto deseado sin generar molestias.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Uso de tópicos',
-            title: 'Aplicación correcta',
-            instruction: 'Seleccioná prácticas adecuadas al utilizar tópicos durante el masaje.',
-            items: [
-                { text: 'Elegir el tópico según el objetivo', correct: true },
-                { text: 'Usar cualquier producto sin evaluar', correct: false },
-                { text: 'Aplicar cantidad adecuada', correct: true },
-                { text: 'Considerar el tipo de piel', correct: true }
-            ],
-            tutor: 'Pensá en adecuación y cuidado.',
-            explanation: 'El uso correcto de tópicos mejora el deslizamiento y el confort.'
-        },
-        {
-            type: 'text',
-            badge: 'Aplicación práctica',
-            title: 'Ajustes durante la sesión',
-            instruction: 'Analizá por qué es importante realizar ajustes de posición durante el masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('importante') || v.includes('realizar') || v.includes('ajustes')) &&
-                    (v.includes('durante') || v.includes('adaptarse') || v.includes('respuesta') || v.includes('maniobras'))
-                );
-            },
-            tutor: 'Pensá en respuesta corporal.',
-            explanation: 'Es importante realizar ajustes durante la sesión para adaptarse a la respuesta corporal del paciente, mejorar la comodidad y mantener la eficacia de las maniobras.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Práctica consciente',
-            title: 'Maniobras y posición',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Las maniobras deben adaptarse a la posición del paciente', color: 'green' },
-                { text: 'El uso de tópicos facilita el trabajo manual', color: 'green' },
-                { text: 'El posicionamiento no influye en la técnica', color: 'red' }
-            ],
-            tutor: 'Adaptar la técnica mejora el resultado.',
-            explanation: 'La práctica refuerza la relación entre posición, maniobras y tópicos.'
-        },
-        {
-            type: 'text',
-            badge: 'Integración práctica',
-            title: 'Sesión de masaje',
-            instruction: 'Explica cómo integrar posicionamiento, maniobras y uso de tópicos en una sesión completa.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('integrar') || v.includes('elementos') || v.includes('implica')) &&
-                    (v.includes('correctamente') || v.includes('aplicar') || v.includes('maniobras')) &&
-                    (v.includes('confortable'))
-                );
-            },
-            tutor: 'Pensá en la secuencia de trabajo.',
-            explanation: 'Integrar estos elementos implica preparar correctamente al paciente, aplicar maniobras adecuadas y utilizar tópicos de forma consciente, logrando una sesión segura, eficaz y confortable.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Cierre del bloque',
-            title: 'Aprendizajes clave',
-            instruction: 'Marcá los aprendizajes fundamentales para la práctica del masaje.',
-            items: [
-                { text: 'La postura del masajista es irrelevante', correct: false },
-                { text: 'El posicionamiento adecuado mejora la eficacia', correct: true },
-                { text: 'Las maniobras se adaptan a cada zona', correct: true },
-                { text: 'El uso de tópicos facilita el deslizamiento', correct: true }
-            ],
-            tutor: 'Pensá en práctica profesional.',
-            explanation: 'La práctica consolida la aplicación correcta del posicionamiento, las maniobras y los tópicos.'
-        }
-    ]
-};
-
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
@@ -1229,10 +1187,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
